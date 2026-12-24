@@ -66,6 +66,12 @@ npm run dev
 ```
 `http://localhost:3005` で起動します。
 
+### 5. 認証のテスト
+
+`npm test` でログイン後の遷移先を検証します。GitHub Actions のブラウザテストはランナー内の一時的な Supabase と使い捨てアカウントで実行します。共有の認証情報は不要です。
+
+手元でブラウザテストを実行する場合は、テスト専用の Supabase と登録済みアカウントを用意し、上記の接続先に加えて `TEST_USER_EMAIL` と `TEST_USER_PASSWORD` を `.env.local` に設定します。テストは旅行データを作成・変更・削除するため、本番環境は使用しないでください。`npx playwright install chromium` の後、`npx playwright test --trace off --reporter=line` を実行します。`e2e/.auth/` にはセッション情報が含まれます。共有やコミットを避けてください。
+
 ## 📂 ドキュメント
 - [要件定義書](docs/要件定義.md)
 - [基本設計書](docs/基本設計.md)

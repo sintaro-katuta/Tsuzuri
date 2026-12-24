@@ -10,10 +10,12 @@ export default function LoginButton({ className }: { className?: string }) {
 
     const handleLogin = async () => {
         const supabase = createClient()
+        const callback = new URL('/auth/callback', location.origin)
+        if (next) callback.searchParams.set('next', next)
         await supabase.auth.signInWithOAuth({
             provider: 'google',
             options: {
-                redirectTo: `${location.origin}/auth/callback${next ? `?next=${next}` : ''}`,
+                redirectTo: callback.href,
                 queryParams: {
                     prompt: 'select_account',
                 },

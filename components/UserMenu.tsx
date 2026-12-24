@@ -28,11 +28,8 @@ export default function UserMenu({ user }: { user: User }) {
 
     const handleLogout = async () => {
         await supabase.auth.signOut()
+        router.replace('/login')
         router.refresh()
-        // Wait a bit to ensure the refresh happens or just hard redirect
-        // Ideally, middleware or the page/layout logic will catch the session missing, 
-        // but explicit redirect is safer.
-        window.location.href = '/login'
     }
 
     const avatarUrl = user.user_metadata.avatar_url
