@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import styles from './CalendarPicker.module.css'
 
 interface DatePickerProps {
@@ -15,17 +15,6 @@ export default function DatePicker({ value, onChange }: DatePickerProps) {
     const [viewDate, setViewDate] = useState(() => {
         return value ? new Date(value) : new Date()
     })
-
-    // Selected date (from props)
-    const [selectedDateStr, setSelectedDateStr] = useState(value)
-
-    useEffect(() => {
-        if (value) {
-            setSelectedDateStr(value)
-            // Optional: update view if prop changes drastically? 
-            // Better to keep user's view unless initial load.
-        }
-    }, [value])
 
     const getDaysInMonth = (year: number, month: number) => {
         return new Date(year, month + 1, 0).getDate()
@@ -68,7 +57,7 @@ export default function DatePicker({ value, onChange }: DatePickerProps) {
     // Days of current month
     for (let i = 1; i <= numDays; i++) {
         const dateStr = `${year}-${(month + 1).toString().padStart(2, '0')}-${i.toString().padStart(2, '0')}`
-        const isSelected = selectedDateStr === dateStr
+        const isSelected = value === dateStr
         const isToday = new Date().toDateString() === new Date(year, month, i).toDateString()
 
         days.push(

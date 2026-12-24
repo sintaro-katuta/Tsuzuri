@@ -96,17 +96,15 @@ export default function EditItemForm({ item, onClose }: EditItemFormProps) {
 
 
 
-    const [mounted, setMounted] = useState(false)
-
     useEffect(() => {
-        setMounted(true)
+        const previousOverflow = document.body.style.overflow
         document.body.style.overflow = 'hidden'
         return () => {
-            document.body.style.overflow = ''
+            document.body.style.overflow = previousOverflow
         }
     }, [])
 
-    if (!mounted) return null
+    if (typeof document === 'undefined') return null
 
     return createPortal(
         <div className={styles.overlay}>

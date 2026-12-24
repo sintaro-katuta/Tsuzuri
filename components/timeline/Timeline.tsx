@@ -18,6 +18,7 @@ interface TimelineProps {
 
 export default function Timeline({ tripId, initialItems }: TimelineProps) {
     const [items, setItems] = useState<TimelineItem[]>(initialItems)
+    const [snapshot, setSnapshot] = useState(initialItems)
     const [showAddForm, setShowAddForm] = useState(false)
     const supabase = createClient()
 
@@ -50,10 +51,11 @@ export default function Timeline({ tripId, initialItems }: TimelineProps) {
         }
     }, [supabase, tripId])
 
-    // Update state when initialItems changes (e.g. after revalidatePath)
-    useEffect(() => {
+    // Discard local realtime updates as soon as a fresh server snapshot arrives.
+    if (snapshot !== initialItems) {
+        setSnapshot(initialItems)
         setItems(initialItems)
-    }, [initialItems])
+    }
 
     return (
         <div className={styles.timelineContent}>
